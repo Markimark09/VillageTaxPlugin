@@ -1,0 +1,17 @@
+name: VillageTaxPlugin
+version: '1.0.0'
+main: de.markimark09.villagetax.VillageTaxPlugin
+api-version: '1.20'
+author: Markimark09
+description: Automatisches Villager-Steuersystem mit Beacon-Effekten
+
+commands:
+  villagetax:
+    description: Verwaltungsbefehle für das Steuersystem
+    permission: villagetax.admin
+    usage: /villagetax <list|remove|color|rename|reload>
+
+permissions:
+  villagetax.admin:
+    description: Zugriff auf Villagetax-Admin-Commands
+    default: op

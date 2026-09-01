@@ -1,0 +1,14 @@
+# Steuer pro Villager (in Smaragden)
+tax-per-villager: 1.0
+
+# Auszahlungsintervall in Stunden
+payout-interval-hours: 12
+
+# Wie oft geprüft wird ob eine Auszahlung fällig ist (in Sekunden)
+check-interval-seconds: 60
+
+# Standard-Radius für neue Dörfer (in Blöcken)
+default-radius: 32
+
+# Höhe des Beacon-Beams
+default-beam-height: 100
