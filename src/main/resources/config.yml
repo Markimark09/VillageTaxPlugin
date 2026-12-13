@@ -1,14 +1,38 @@
-# Steuer pro Villager (in Smaragden)
+# VillageTax - Konfiguration (Minecraft 1.21.1, Paper/Spigot)
+# Nach Änderungen: /vt reload
+
+# Steuer pro Villager und Auszahlung (in Smaragden)
 tax-per-villager: 1.0
 
-# Auszahlungsintervall in Stunden
-payout-interval-hours: 12
+# Auszahlungsrhythmus in Welt-Ticks. 12000 = zweimal pro Ingame-Tag (Mittag und Mitternacht).
+# Die Auszahlung ist an die Weltzeit gekoppelt: Friert die Zeit ein (doDaylightCycle=false), wird nichts ausgezahlt.
+payout-interval-ticks: 12000
+# Zeitpunkt der ersten Auszahlung im Rhythmus. 6000 = Mittag.
+payout-offset-ticks: 6000
+# Wie viele verpasste Auszahlungen maximal nachgeholt werden (z. B. nach /time add). Empfohlen: 1
+max-catchup-slots: 1
+# Obergrenze der ausstehenden Steuer pro Dorf, wenn die Kiste voll ist
+max-pending-tax: 3456
 
-# Wie oft geprüft wird ob eine Auszahlung fällig ist (in Sekunden)
-check-interval-seconds: 60
+# Performance: Dörfer werden nur verarbeitet, wenn ein Spieler näher als activation-range Blöcke ist
+# und der Chunk geladen ist. Steuer läuft für inaktive Dörfer bewusst nicht weiter.
+process-interval-ticks: 100
+activation-range: 96
 
-# Standard-Radius für neue Dörfer (in Blöcken)
+# Radius, in dem Villager gezählt werden (Würfel um den Beacon)
 default-radius: 32
+min-radius: 8
+max-radius: 96
+radius-step: 4
 
-# Höhe des Beacon-Beams
-default-beam-height: 100
+# Maximale Dörfer pro Spieler (0 = unbegrenzt). Ausnahme: Permission villagetax.limit.bypass
+max-villages-per-player: 3
+
+# Maximale Länge eines Dorfnamens (erlaubt: Buchstaben, Zahlen, Leerzeichen, - und _)
+max-name-length: 16
+
+# Wie oft geänderte Daten gespeichert werden (nur bei Änderungen)
+autosave-seconds: 60
+
+# Welten, in denen keine Dörfer erstellt werden können
+disabled-worlds: []

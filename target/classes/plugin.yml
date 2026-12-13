@@ -1,17 +1,30 @@
 name: VillageTaxPlugin
-version: '1.0.0'
+version: '2.0.0'
 main: de.markimark09.villagetax.VillageTaxPlugin
-api-version: '1.20'
+api-version: '1.21'
 author: Markimark09
-description: Automatisches Villager-Steuersystem mit Beacon-Effekten
+description: Villager-Steuersystem mit GUI - Beacon plus Kiste registrieren ein Dorf
 
 commands:
   villagetax:
-    description: Verwaltungsbefehle für das Steuersystem
-    permission: villagetax.admin
-    usage: /villagetax <list|remove|color|rename|reload>
+    description: Dörfer und Steuern verwalten
+    aliases: [vt]
+    usage: /<command> <gui|list|info|rename|collect|remove|tp|reload>
 
 permissions:
-  villagetax.admin:
-    description: Zugriff auf Villagetax-Admin-Commands
+  villagetax.use:
+    description: Eigene Dörfer per Befehl und GUI verwalten
+    default: true
+  villagetax.create:
+    description: Dörfer erstellen (Beacon + Kiste)
+    default: true
+  villagetax.limit.bypass:
+    description: Ignoriert max-villages-per-player
     default: op
+  villagetax.admin:
+    description: Alle Dörfer verwalten, teleportieren, reload
+    default: op
+    children:
+      villagetax.use: true
+      villagetax.create: true
+      villagetax.limit.bypass: true

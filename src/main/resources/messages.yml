@@ -1,0 +1,110 @@
+# VillageTax - Nachrichten. Farbcodes mit &, Platzhalter in {geschweiften Klammern}.
+prefix: "&a[VillageTax] &f"
+
+no-permission: "&cDazu hast du keine Berechtigung."
+player-only: "&cDieser Befehl ist nur für Spieler."
+usage: "&e/vt <gui|list|info|rename|collect|remove|tp|reload>"
+usage-rename: "&cNutzung: /vt rename <id> <neuer Name>"
+unknown-subcommand: "&cUnbekannter Befehl. Nutze &e/vt &cfür die Übersicht."
+not-found: "&cDorf mit ID '{id}' nicht gefunden."
+not-owner: "&cDieses Dorf gehört dir nicht."
+
+village-created: "&a{name} &fwurde erstellt! &7(ID: {id})"
+village-created-hint: "&7Beacon + Steuer-Kiste (3 Blöcke darüber) erkannt. Verwalten mit &e/vt&7."
+village-limit: "&cDu hast das Limit von {max} Dörfern erreicht."
+world-disabled: "&cIn dieser Welt sind keine Dörfer erlaubt."
+village-removed: "&cDorf {name} wurde entfernt, weil Beacon oder Steuer-Kiste fehlt."
+removed: "&aDorf {name} wurde entfernt."
+
+renamed: "&aDorf umbenannt zu: &f{name}"
+rename-prompt: "&eSchreibe den neuen Namen in den Chat (max. {max} Zeichen) oder &c'abbrechen'&e."
+rename-cancelled: "&7Umbenennen abgebrochen."
+rename-invalid: "&cUngültiger Name. Erlaubt: Buchstaben, Zahlen, Leerzeichen, - und _ (max. {max} Zeichen)."
+
+radius-changed: "&aRadius von {name}: &f{radius}"
+radius-limit: "&cDer Radius muss zwischen {min} und {max} liegen."
+
+tax-paid: "&a{amount} Smaragde wurden in die Steuer-Kiste von {name} gelegt."
+tax-none: "&7{name}: Keine ausstehende Steuer."
+tax-chest-full: "&c{name}: Die Steuer-Kiste ist voll. Ausstehend: {pending}"
+tax-chest-unavailable: "&c{name}: Die Steuer-Kiste ist gerade nicht erreichbar (Chunk nicht geladen)."
+
+teleported: "&aTeleportiert zu {name}."
+teleport-unavailable: "&cKein sicherer Teleport-Punkt bei {name} (Welt nicht geladen?)."
+reload-done: "&aKonfiguration und Nachrichten neu geladen."
+
+list-header: "&a=== Dörfer ({count}) ==="
+list-empty: "&7Keine Dörfer vorhanden."
+list-entry: "&e{id} &7- &f{name} &7(Villager: {villagers}, Steuer: {pending})"
+info-lines:
+  - "&a=== {name} ==="
+  - "&7ID: &f{id}"
+  - "&7Besitzer: &f{owner}"
+  - "&7Welt: &f{world} &7({x}, {y}, {z})"
+  - "&7Radius: &f{radius}"
+  - "&7Villager: &f{villagers}"
+  - "&7Steuer ausstehend: &f{pending}"
+  - "&7Insgesamt ausgezahlt: &f{total}"
+  - "&7Nächste Auszahlung in: &f{next}"
+
+sign:
+  line1: "&l{name}"
+  line2: "Villager: {villagers}"
+  line3: "Steuer: {pending}"
+  line4: ""
+
+gui:
+  list:
+    title: "&8Dörfer &7({page}/{pages})"
+    village-name: "&a{name}"
+    village-lore:
+      - "&7ID: &f{id}"
+      - "&7Besitzer: &f{owner}"
+      - "&7Welt: &f{world} &7({x}, {y}, {z})"
+      - "&7Villager: &f{villagers}"
+      - "&7Steuer ausstehend: &f{pending}"
+      - ""
+      - "&eKlicken zum Verwalten"
+    empty: "&7Keine Dörfer vorhanden"
+    prev: "&eVorherige Seite"
+    next: "&eNächste Seite"
+    page: "&7Seite {page} von {pages}"
+  detail:
+    title: "&8{name}"
+    info-name: "&a{name}"
+    info-lore:
+      - "&7ID: &f{id}"
+      - "&7Besitzer: &f{owner}"
+      - "&7Welt: &f{world} &7({x}, {y}, {z})"
+      - "&7Villager: &f{villagers}"
+      - "&7Steuer ausstehend: &f{pending}"
+      - "&7Insgesamt ausgezahlt: &f{total}"
+      - "&7Nächste Auszahlung in: &f{next}"
+    collect-name: "&aSteuer jetzt einlagern"
+    collect-lore:
+      - "&7Legt die ausstehende Steuer ({pending})"
+      - "&7in die Steuer-Kiste."
+    rename-name: "&eUmbenennen"
+    rename-lore:
+      - "&7Neuen Namen im Chat eingeben."
+    delete-name: "&cDorf löschen"
+    delete-lore:
+      - "&7Entfernt die Registrierung."
+      - "&7Beacon und Kiste bleiben bestehen."
+    radius-minus: "&cRadius verkleinern"
+    radius-value: "&fRadius: {radius}"
+    radius-lore:
+      - "&7Villager im Würfel um den Beacon"
+      - "&7werden gezählt."
+    radius-plus: "&aRadius vergrößern"
+    back: "&eZurück"
+    teleport-name: "&bTeleportieren"
+    teleport-lore:
+      - "&7Zum Dorf teleportieren."
+  confirm:
+    title: "&8{name} löschen?"
+    accept: "&aJa, löschen"
+    accept-lore:
+      - "&7Dorf &f{name} &7wird entfernt."
+    info: "&fDorf &a{name}"
+    decline: "&cAbbrechen"
